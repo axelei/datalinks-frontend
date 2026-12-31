@@ -1,5 +1,5 @@
 import {ReactNode, useEffect, useState} from 'react';
-import {useAppDispatch} from "../hooks.ts";
+import {useAppDispatch, useAppSelector} from "../hooks.ts";
 import {useTranslation} from "react-i18next";
 import Typography from "@mui/material/Typography";
 import {loadingOff, loadingOn} from "../redux/loadingSlice.ts";
@@ -13,6 +13,7 @@ import AppTablePagination from "../components/AppTablePagination.tsx";
 export default function NewUploadsComponent() : ReactNode | null {
 
     const { t } = useTranslation();
+    const token = useAppSelector((state) => state.loggedUser.token);
     const [uploads, setUploads] = useState<Upload[]>([]);
     const { page, pageSize, handleChangePage, handleChangeRowsPerPage } = usePagination();
     const [timesFit, setTimesFit] = useState(5);
@@ -32,12 +33,12 @@ export default function NewUploadsComponent() : ReactNode | null {
         calculateFit();
 
         dispatch(loadingOn());
-        fetchNewUploads(page, pageSize).then((data : Upload[]) => {
+        fetchNewUploads(page, pageSize, token).then((data : Upload[]) => {
             setUploads(data);
         }).finally(() => {
             dispatch(loadingOff());
         });
-    }, [page, pageSize, dispatch, t]);
+    }, [page, pageSize, token, dispatch, t]);
 
     return (
         <>

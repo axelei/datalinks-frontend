@@ -92,14 +92,14 @@ export default function UploadComponent(): ReactNode | null {
 
         document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + filename;
 
-        const apiResponse = fetchUpload(filename);
+        const apiResponse = fetchUpload(filename, loggedUser.token);
         apiResponse.then(data => {
             setUpload({...data});
             setUploadTemp({...data});
             setMode(PageMode.read);
             setBlocks();
 
-            fetchUploadUsages(filename).then(data => {
+            fetchUploadUsages(filename, loggedUser.token).then(data => {
                 setUsages(data);
             }).catch((error: Promise<string>) => {
                 log("Usages fetch failed: " + error);
@@ -110,6 +110,8 @@ export default function UploadComponent(): ReactNode | null {
             const blockLevel = levelValue(config.value['CREATE_LEVEL']);
             setCanEdit(hasLevel(loggedUser.user.level, blockLevel));
             setUpload(newUpload(filename));
+            setUploadTemp(newUpload(filename));
+            setUsages([]);
             log("Page fetch failed: " + error);
         });
 
@@ -127,8 +129,8 @@ export default function UploadComponent(): ReactNode | null {
             <EditButtons editPageEvent={editUploadEvent} savePageEvent={saveUploadEvent} cancelEditionEvent={cancelEditionEvent} canEdit={canEdit} mode={mode}  canDelete={canDelete} hasUnsavedChanges={hasUnsavedChanges} handleConfirmDelete={deleteUploadEvent}/>
             <Typography variant="h2">{upload.filename}</Typography>
             <p>
-            <a href={import.meta.env.VITE_API + '/file/get/' + upload.slug} target="_blank" rel="noopener noreferrer"><img
-                src={import.meta.env.VITE_API + '/file/get/' + upload.slug}
+            <a href={import.meta.env.VITE_API + '/file/get/' + encodeURIComponent(upload.slug)} target="_blank" rel="noopener noreferrer"><img
+                src={import.meta.env.VITE_API + '/file/get/' + encodeURIComponent(upload.slug)}
                 alt={upload.filename}
                 className="uploadImage" /></a>
             </p>

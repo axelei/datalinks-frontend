@@ -1,3 +1,4 @@
+import {useAppSelector} from "../hooks.ts";
 import {ReactNode, useEffect, useState} from 'react';
 import {useLocation} from "react-router-dom";
 import '../css/PageComponent.css';
@@ -13,19 +14,21 @@ export default function EditComponent(): ReactNode | null {
     const location = useLocation();
     const editId = decodeURIComponent(location.pathname.split('/')[2] ?? '');
     const [edit, setEdit] = useState<Edit>();
+    const token = useAppSelector((state) => state.loggedUser.token);
 
     useEffect(() => {
         log("EditComponent page useEffect");
-        const apiResponse = fetchEdit(editId);
+        const apiResponse = fetchEdit(editId, token);
         apiResponse.then(data => {
             setEdit({...data});
             document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + data.page?.title + " " + t("edit");
             window.scroll(0, 0);
         }).catch((error: Promise<string>) => {
+            setEdit(undefined);
             log("Edit fetch failed: " + error);
         });
 
-    }, [location.pathname, editId]);
+    }, [location.pathname, editId, token]);
 
     return (
         <>

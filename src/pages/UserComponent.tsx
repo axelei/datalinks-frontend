@@ -32,10 +32,9 @@ export default function UserComponent() : ReactNode | null {
             .then((data : User) => {
                 setUser({...data});
                 document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + data.username;
-                if (loggedUser.user.username === data.username || isLevel(loggedUser.user.level, UserLevel.ADMIN)) {
-                    setCanEdit(true);
-                }
+                setCanEdit(loggedUser.user.username === data.username || isLevel(loggedUser.user.level, UserLevel.ADMIN));
             }).catch(() => {
+            setCanEdit(false);
             setUser({...newUser(), name: t("User not found")});
             document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + t("User not found");
         });

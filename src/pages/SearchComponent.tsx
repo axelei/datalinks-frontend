@@ -1,5 +1,5 @@
 import {ReactNode, useEffect, useState} from 'react';
-import {useAppDispatch} from "../hooks.ts";
+import {useAppDispatch, useAppSelector} from "../hooks.ts";
 import {useTranslation} from "react-i18next";
 import Typography from "@mui/material/Typography";
 import {Foundling} from "../model/search/Foundling.ts";
@@ -17,6 +17,7 @@ import AppTablePagination from "../components/AppTablePagination.tsx";
 export default function SearchComponent() : ReactNode | null {
 
     const { t } = useTranslation();
+    const token = useAppSelector((state) => state.loggedUser.token);
     const [foundlings, setFoundlings] = useState<Foundling[]>([]);
     const { page, pageSize, handleChangePage, handleChangeRowsPerPage } = usePagination();
     const { query: rawQuery } = useParams<{ query: string }>();
@@ -28,12 +29,12 @@ export default function SearchComponent() : ReactNode | null {
         document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + t("Search");
 
         dispatch(loadingOn());
-        searchFull(query, page, pageSize).then((data : Foundling[]) => {
+        searchFull(query, page, pageSize, token).then((data : Foundling[]) => {
             setFoundlings(data);
         }).finally(() => {
             dispatch(loadingOff());
         });
-    }, [query, page, pageSize, dispatch, t]);
+    }, [query, page, pageSize, token, dispatch, t]);
 
     return (
         <>

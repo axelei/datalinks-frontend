@@ -1,9 +1,28 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+
+// Defense in depth against XSS. Only added to production builds, because the dev
+// server relies on inline scripts. Google hosts are needed by reCAPTCHA.
+const contentSecurityPolicy = (): Plugin => ({
+  name: 'content-security-policy',
+  apply: 'build',
+  transformIndexHtml: () => [{
+    tag: 'meta',
+    attrs: {
+      'http-equiv': 'Content-Security-Policy',
+      content: [
+        "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
+        "object-src 'none'",
+        "base-uri 'self'",
+      ].join('; '),
+    },
+    injectTo: 'head-prepend',
+  }],
+})
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), contentSecurityPolicy()],
   optimizeDeps: {
     // CKEditor is only reached via a lazy import (EditorComponent), so Vite's
     // dev-server dependency scanner never discovers it during startup. Left

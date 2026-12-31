@@ -1,3 +1,4 @@
+import {useAppSelector} from "../hooks.ts";
 import {ReactNode, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {formatDate, log} from "../service/Common.ts";
@@ -17,19 +18,20 @@ interface Props {
 export default function ContributionsComponent( props : Props) : ReactNode | null {
 
     const { t } = useTranslation();
+    const token = useAppSelector((state) => state.loggedUser.token);
     const [edits, setEdits] = useState<Edit[]>([]);
     const { page, pageSize, handleChangePage, handleChangeRowsPerPage } = usePagination();
 
     useEffect(() => {
         log("ContributionsComponent useEffect");
 
-        fetchEdits(props.user.username, page, pageSize).then((data : Edit[]) => {
+        fetchEdits(props.user.username, page, pageSize, token).then((data : Edit[]) => {
             setEdits(data);
         }).catch(() => {
             setEdits([]);
         });
 
-    }, [props.user, page, pageSize]);
+    }, [props.user, page, pageSize, token]);
 
     return (
         <>

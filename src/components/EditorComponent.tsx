@@ -4,6 +4,7 @@ import {CKEditor} from '@ckeditor/ckeditor5-react';
 import {
     Alignment,
     AutoLink,
+    BlockQuote,
     Bold,
     ClassicEditor,
     Clipboard,
@@ -198,9 +199,18 @@ export default function EditorComponent( props : Props) : ReactNode | null {
                             'horizontalLine', 'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', '|',
                             'insertTable', '|',
                             'alignment', '|',
-                            'bulletedList', 'numberedList',
+                            'bulletedList', 'numberedList', 'blockQuote',
                         ],
                         shouldNotGroupWhenFull: true,
+                    },
+                    link: {
+                        decorators: {
+                            openInNewTab: {
+                                mode: 'manual',
+                                label: t('Open in a new tab'),
+                                attributes: {target: '_blank', rel: 'noopener noreferrer'},
+                            },
+                        },
                     },
                     image: {
                         toolbar: [
@@ -265,7 +275,7 @@ export default function EditorComponent( props : Props) : ReactNode | null {
                     },
                     plugins: [
                         Bold, Essentials, Italic, Mention, Paragraph, Undo, Heading, Font, HorizontalLine, AutoLink,
-                        Link, List, Table, TableToolbar, TableCellProperties, TableProperties, TableColumnResize,
+                        Link, List, BlockQuote, Table, TableToolbar, TableCellProperties, TableProperties, TableColumnResize,
                         TableCaption, Alignment, Strikethrough, Subscript, Superscript, Underline, Code, CodeBlock,
                         Clipboard, RemoveFormat, SourceEditing, Style, GeneralHtmlSupport, ShowBlocks,
                         SimpleUploadAdapter, ImageToolbar, Image, ImageCaption, ImageResize, ImageStyle,

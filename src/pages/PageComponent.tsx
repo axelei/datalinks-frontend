@@ -93,6 +93,7 @@ export default function PageComponent(): ReactNode | null {
     const [canCreate, setCanCreate] = useState<boolean>(false);
     const [isAdmin, setIsAdmin] = useState<boolean>(false);
     const [blockOpen, setBlockOpen] = useState<boolean>(false);
+    const [forbidden, setForbidden] = useState<boolean>(false);
     const consumedEditMode = useRef(false);
 
     const hasUnsavedChanges = pageTemp.content !== page.content
@@ -124,6 +125,7 @@ export default function PageComponent(): ReactNode | null {
 
         const apiResponse = fetchPage(currentTitle, loggedUser.token);
         apiResponse.then(data => {
+            setForbidden(false);
             setPage({...data});
             setPageTemp({...data});
             setMode(PageMode.read);
@@ -133,6 +135,14 @@ export default function PageComponent(): ReactNode | null {
             }
             window.scroll(0, 0);
         }).catch((error: string) => {
+            // Don't keep showing content that was loaded with other credentials (e.g. after logout).
+            const denied = error == "401" || error == "403";
+            setForbidden(denied);
+            if (denied) {
+                setPage(newPage(currentTitle));
+                setPageTemp(newPage(currentTitle));
+                setMode(PageMode.read);
+            }
             if (error == "404") {
                 const blockLevel = levelValue(config.value['CREATE_LEVEL']);
                 const userCanEdit = hasLevel(loggedUser.user.level, blockLevel);
@@ -182,9 +192,9 @@ export default function PageComponent(): ReactNode | null {
             <EditButtons editPageEvent={editPageEvent}
                          savePageEvent={savePageEvent}
                          cancelEditionEvent={cancelEditionEvent}
-                         canEdit={canEdit}
+                         canEdit={canEdit && !forbidden}
                          mode={mode}
-                         canDelete={canDelete}
+                         canDelete={canDelete && !forbidden}
                          hasUnsavedChanges={hasUnsavedChanges}
                          handleConfirmDelete={deletePageEvent}>
                 {mode === PageMode.read && (

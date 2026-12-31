@@ -36,6 +36,7 @@ import BurstModeIcon from '@mui/icons-material/BurstMode';
 import FolderIcon from '@mui/icons-material/Folder';
 import SearchToolbar from "./SearchToolbar.tsx";
 import {fetchRandomPage} from "../../service/PageService.ts";
+import {logout} from "../../service/UserService.ts";
 
 const drawerWidth = 240;
 
@@ -80,6 +81,8 @@ export default function DatalinksDrawer(props: Props) {
 
     const clickLogout = () => {
         handleDrawerClose();
+        // Revoke the session on the server too; the local sign out happens even if that fails.
+        logout(loggedUser.token).catch((error) => log("Logout failed: " + error));
         setCookie('loginToken', '', {...cookieOptions, maxAge: 0});
         dispatch(setLoggedUser(newUser()));
         dispatch(setLoggedToken(''));
@@ -119,7 +122,7 @@ export default function DatalinksDrawer(props: Props) {
 
     const randomPage = () => {
         handleDrawerClose();
-        fetchRandomPage().then((page) => {
+        fetchRandomPage(loggedUser.token).then((page) => {
             navigate('/page/' + encodeURIComponent(page.title));
         }).catch((error) => {
             log(error);

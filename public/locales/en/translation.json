@@ -138,5 +138,7 @@
 	"Datalinks": "Datalinks",
 	"open drawer": "open drawer",
 	"mailbox folders": "mailbox folders",
-	"a dense table": "a dense table"
+	"a dense table": "a dense table",
+  "Too many requests, please wait a moment and try again.": "Too many requests, please wait a moment and try again.",
+  "Open in a new tab": "Open in a new tab"
 }

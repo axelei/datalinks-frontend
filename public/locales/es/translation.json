@@ -138,5 +138,7 @@
   "Datalinks": "Datalinks",
   "open drawer": "abrir cajón",
   "mailbox folders": "carpetas de buzón",
-  "a dense table": "una tabla densa"
+  "a dense table": "una tabla densa",
+  "Too many requests, please wait a moment and try again.": "Demasiadas peticiones, espera un momento y vuelve a intentarlo.",
+  "Open in a new tab": "Abrir en una pestaña nueva"
 }

@@ -6,6 +6,11 @@ interface ApiOptions {
 }
 
 export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
+    // encodeURIComponent leaves "." and ".." intact and the URL parser would resolve them,
+    // sending the request (and its token) to a different endpoint.
+    if (path.split('?')[0].split('/').some((segment) => segment === '.' || segment === '..')) {
+        return Promise.reject(400);
+    }
     const headers: Record<string, string> = {};
     if (options.token) {
         headers['Authorization'] = 'Bearer ' + options.token;
@@ -91,6 +96,7 @@ export const getErrorMessage = (t: (key: string) => string, error: unknown): str
     if (status === 404) return t("The requested resource was not found.");
     if (status === 409) return t("Conflict: the resource already exists or is in an invalid state.");
     if (status === 413) return t("The uploaded file is too large. Please upload a smaller file.");
+    if (status === 429) return t("Too many requests, please wait a moment and try again.");
     if (status === 500) return t("Server error, please try again later.");
     return t("Either the server failed to process the request or you don't have permissions to perform the requested action.");
 }
