@@ -31,7 +31,7 @@ export const deleteCategory = async (category: string, token: string): Promise<s
     });
 }
 
-export const findPagesInCategory = async (category: string, page: number, pageSize: number): Promise<Page[]> => {
+export const findPagesInCategory = async (category: string, page: number, pageSize: number, token: string): Promise<Page[]> => {
     const query = new URLSearchParams({page: String(page), pageSize: String(pageSize)}).toString();
-    return api<Page[]>('/category/findPages/' + encodeURIComponent(category) + '?' + query);
+    return api<Page[]>('/category/findPages/' + encodeURIComponent(category) + '?' + query, {token});
 }

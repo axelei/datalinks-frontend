@@ -6,7 +6,12 @@ export const fetchUser = async (username : string) : Promise<User> => {
 }
 
 export const fetchUserByLoginToken = async (loginToken : string) : Promise<User> => {
-    return api<User>('/user/' + encodeURIComponent(loginToken) + '/byLoginToken');
+    // The token goes in a header: in the URL it would end up in server logs.
+    return api<User>('/user/me', {token: loginToken});
+}
+
+export const logout = async (token: string): Promise<string> => {
+    return api<string>('/user/logout', {method: 'POST', token});
 }
 
 export const login = async (username: string, password: string): Promise<string> => {
@@ -17,10 +22,8 @@ export const login = async (username: string, password: string): Promise<string>
     });
     if (data.ok) {
         return data.json();
-    } else if (data.status == 404) {
-        return Promise.reject(404);
     } else {
-        return Promise.reject(500);
+        return Promise.reject(data.status);
     }
 }
 

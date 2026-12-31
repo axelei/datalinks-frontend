@@ -43,15 +43,16 @@ export const blockPage = async (page : Page, readBlock : string, writeBlock : st
     });
 }
 
-export const fetchRandomPage = async (): Promise<Page> => {
+export const fetchRandomPage = async (token: string): Promise<Page> => {
     log("Fetching random page: ");
-    return api<Page>('/page/-randomPage');
+    return api<Page>('/page/-randomPage', {token});
 }
 
-export const fetchNewPages = async (page : number, pageSize : number): Promise<Page[]> => {
+export const fetchNewPages = async (page : number, pageSize : number, token: string): Promise<Page[]> => {
     log("Fetching new pages: ");
     return api<Page[]>('/page/newPages', {
         method: 'POST',
+        token,
         contentType: 'application/json',
         body: JSON.stringify({page, pageSize}),
     });

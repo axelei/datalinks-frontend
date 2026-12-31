@@ -1,5 +1,5 @@
 import {ReactNode, useEffect, useState} from 'react';
-import {useAppDispatch} from "../hooks.ts";
+import {useAppDispatch, useAppSelector} from "../hooks.ts";
 import {useTranslation} from "react-i18next";
 import Typography from "@mui/material/Typography";
 import {Page} from "../model/page/Page.ts";
@@ -14,6 +14,7 @@ import AppTablePagination from "../components/AppTablePagination.tsx";
 export default function CategoryPagesComponent() : ReactNode | null {
 
     const { t } = useTranslation();
+    const token = useAppSelector((state) => state.loggedUser.token);
     const [pages, setPages] = useState<Page[]>([]);
     const { page, pageSize, handleChangePage, handleChangeRowsPerPage } = usePagination();
     const { query } = useParams<{ query: string }>();
@@ -27,12 +28,12 @@ export default function CategoryPagesComponent() : ReactNode | null {
         document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + t("Category") + ": " + category;
 
         dispatch(loadingOn());
-        findPagesInCategory(category, page, pageSize).then((data : Page[]) => {
+        findPagesInCategory(category, page, pageSize, token).then((data : Page[]) => {
             setPages(data);
         }).finally(() => {
             dispatch(loadingOff());
         });
-    }, [category, page, pageSize, dispatch, t]);
+    }, [category, page, pageSize, token, dispatch, t]);
 
     return (
         <>

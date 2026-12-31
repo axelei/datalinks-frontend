@@ -1,3 +1,4 @@
+import {useAppSelector} from "../../hooks.ts";
 import React, {ChangeEvent, SyntheticEvent, useEffect, useState} from "react";
 import Toolbar from "@mui/material/Toolbar";
 import {Autocomplete, InputAdornment, TextField} from "@mui/material";
@@ -12,6 +13,7 @@ import {titleSearch} from "../../service/SearchService.ts";
 export default function SearchToolbar() {
 
     const navigate = useNavigate();
+    const token = useAppSelector((state) => state.loggedUser.token);
 
     const [data, setData] = useState<Foundling[]>([]);
     const [searchTerm, setSearchTerm] = useState("");
@@ -20,7 +22,7 @@ export default function SearchToolbar() {
     useEffect(
         () => {
             if (debouncedSearchTerm) {
-                titleSearch(debouncedSearchTerm, '')
+                titleSearch(debouncedSearchTerm, token)
                     .then((data: Foundling[]) => {
                         setData(data);
                     }).catch(() => {
@@ -30,7 +32,7 @@ export default function SearchToolbar() {
                 setData([])
             }
         },
-        [debouncedSearchTerm]
+        [debouncedSearchTerm, token]
     );
 
     const chooseSearch = (_event: SyntheticEvent, value: string) => {

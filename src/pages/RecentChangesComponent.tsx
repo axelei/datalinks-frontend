@@ -1,5 +1,5 @@
 import {ReactNode, useEffect, useState} from 'react';
-import {useAppDispatch} from "../hooks.ts";
+import {useAppDispatch, useAppSelector} from "../hooks.ts";
 import {useTranslation} from "react-i18next";
 import Typography from "@mui/material/Typography";
 import {formatDate} from "../service/Common.ts";
@@ -14,6 +14,7 @@ import AppTablePagination from "../components/AppTablePagination.tsx";
 export default function RecentChangesComponent() : ReactNode | null {
 
     const { t } = useTranslation();
+    const token = useAppSelector((state) => state.loggedUser.token);
     const [edits, setEdits] = useState<Edit[]>([]);
     const { page, pageSize, handleChangePage, handleChangeRowsPerPage } = usePagination();
 
@@ -23,12 +24,12 @@ export default function RecentChangesComponent() : ReactNode | null {
         document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + t("Recent changes");
 
         dispatch(loadingOn());
-        fetchRecentChanges(page, pageSize).then((data : Edit[]) => {
+        fetchRecentChanges(page, pageSize, token).then((data : Edit[]) => {
             setEdits(data);
         }).finally(() => {
             dispatch(loadingOff());
         });
-    }, [page, pageSize, dispatch, t]);
+    }, [page, pageSize, token, dispatch, t]);
 
     return (
         <>

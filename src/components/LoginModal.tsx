@@ -25,6 +25,8 @@ export default function LoginModal(props: { show: boolean, onClose: () => void }
   const dispatch = useAppDispatch();
 
   const handleClose = () => {
+    // Forget the typed credentials, otherwise they are prefilled the next time (e.g. after logout).
+    reset();
     props.onClose();
   }
 
@@ -36,6 +38,7 @@ export default function LoginModal(props: { show: boolean, onClose: () => void }
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<Inputs>();
 
@@ -98,10 +101,10 @@ export default function LoginModal(props: { show: boolean, onClose: () => void }
             </FormControl>
 
             <FormControl fullWidth>
-              {t("Don't have an account?")} <Link to='/signup' onClick={props.onClose}>{t("Sign up")}</Link>
+              {t("Don't have an account?")} <Link to='/signup' onClick={handleClose}>{t("Sign up")}</Link>
             </FormControl>
             <FormControl fullWidth>
-              {t("Forgot your credentials?")} <Link to='/passwordReset' onClick={props.onClose}>{t("You can request a reset")}</Link>
+              {t("Forgot your credentials?")} <Link to='/passwordReset' onClick={handleClose}>{t("You can request a reset")}</Link>
             </FormControl>
           </form>
         </Box>

@@ -68,9 +68,7 @@ export default function UploadFileComponent(): ReactNode | null {
                     },
                     body: formData,
                 });
-                const result = await response.json();
-                console.log('Upload result:', result);
-                if (!result.status) {
+                if (response.ok) {
                     navigate('/upload/' + encodeURIComponent(file.name));
                 } else {
                     dispatch(showError(getErrorMessage(t, response.status)));

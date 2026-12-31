@@ -71,7 +71,7 @@ export default function ChangePasswordComponent() : ReactNode | null {
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <FormControl>
                         <TextField label={t("Password")} variant="outlined" type="password"
-                                   {...register("password", {required: true, min: 8})}
+                                   {...register("password", {required: true, minLength: 8})}
                                    helperText={errors.password && t("Password must be 8 character minimum")}
                                    error={!!errors.password}
                         />

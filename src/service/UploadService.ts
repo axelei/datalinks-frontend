@@ -15,23 +15,24 @@ export const saveUpload = async (upload : Upload, loginToken : string): Promise<
     });
 }
 
-export const fetchUpload = async (fileName: string): Promise<Upload> => {
+export const fetchUpload = async (fileName: string, token: string): Promise<Upload> => {
     log("Fetching upload: " + fileName);
-    return api<Upload>('/file/lookAt/' + encodeURIComponent(fileName));
+    return api<Upload>('/file/lookAt/' + encodeURIComponent(fileName), {token});
 }
 
-export const fetchNewUploads = async (page: number, pageSize: number): Promise<Upload[]> => {
+export const fetchNewUploads = async (page: number, pageSize: number, token: string): Promise<Upload[]> => {
     log("Fetching new uploads: ");
     return api<Upload[]>('/file/newUploads', {
         method: 'POST',
+        token,
         contentType: 'application/json',
         body: JSON.stringify({page, pageSize}),
     });
 }
 
-export const fetchUploadUsages = async (fileName: string): Promise<Page[]> => {
+export const fetchUploadUsages = async (fileName: string, token: string): Promise<Page[]> => {
     log("Fetching upload usages: " + fileName);
-    return api<Page[]>('/file/usages/' + encodeURIComponent(fileName));
+    return api<Page[]>('/file/usages/' + encodeURIComponent(fileName), {token});
 }
 
 export const deleteUpload = async (fileName: string, token: string): Promise<string> => {
