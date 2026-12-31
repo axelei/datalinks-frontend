@@ -217,7 +217,9 @@ export default function PageComponent(): ReactNode | null {
             {mode === PageMode.read && (
                 <>
                     <BlockComponent open={blockOpen} onClose={handleBlockClose} handleAccept={handleBlockAccept} page={page} />
-                    <PageContentComponent page={page}/>
+                    {forbidden
+                        ? <Typography>{t("You don't have permission to see this page.")}</Typography>
+                        : <PageContentComponent page={page}/>}
                 </>
             )}
             {mode === PageMode.edit && (

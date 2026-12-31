@@ -28,7 +28,7 @@ export default function UserComponent() : ReactNode | null {
         log("UserComponent useEffect");
         const usernamePath = decodeURIComponent(location.pathname.split('/')[2] ?? '');
 
-        fetchUser(usernamePath)
+        fetchUser(usernamePath, loggedUser.token)
             .then((data : User) => {
                 setUser({...data});
                 document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + data.username;
@@ -39,7 +39,7 @@ export default function UserComponent() : ReactNode | null {
             document.title = import.meta.env.VITE_SITE_TITLE + ' - ' + t("User not found");
         });
 
-    }, [location.pathname, loggedUser.user.level, loggedUser.user.username, t]);
+    }, [location.pathname, loggedUser.user.level, loggedUser.user.username, loggedUser.token, t]);
 
     const handleChange = (_event: SyntheticEvent, newValue: number) => {
         setTab(newValue);
@@ -60,7 +60,7 @@ export default function UserComponent() : ReactNode | null {
                 </Box>
                 <CustomTabPanel value={tab} index={0}>
                     <Typography>{t("Username")}: {user.username}</Typography>
-                    <Typography>{t("Email")}: {user.email}</Typography>
+                    {user.email && <Typography>{t("Email")}: {user.email}</Typography>}
                     <Typography>{t("Name")}: {user.name}</Typography>
                     <Typography>{t("Level")}: {levelName(user.level)}</Typography>
                 </CustomTabPanel>

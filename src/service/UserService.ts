@@ -1,8 +1,9 @@
 import {User} from "../model/user/User.ts";
 import {api} from "./Common.ts";
 
-export const fetchUser = async (username : string) : Promise<User> => {
-    return api<User>('/user/' + encodeURIComponent(username) + '/get');
+export const fetchUser = async (username : string, token : string) : Promise<User> => {
+    // The backend only includes the email address when users ask for their own profile.
+    return api<User>('/user/' + encodeURIComponent(username) + '/get', {token});
 }
 
 export const fetchUserByLoginToken = async (loginToken : string) : Promise<User> => {

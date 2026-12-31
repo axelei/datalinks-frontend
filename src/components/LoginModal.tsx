@@ -47,7 +47,7 @@ export default function LoginModal(props: { show: boolean, onClose: () => void }
     dispatch(loadingOn());
     const result = login(inputs.username, inputs.password);
     result.then((data) => {
-      fetchUser(inputs.username).then((user : User) => {
+      fetchUser(inputs.username, data).then((user : User) => {
         dispatch(setLoggedUser({...user}));
         dispatch(setLoggedToken(data));
         setCookie('loginToken', data, cookieOptions);

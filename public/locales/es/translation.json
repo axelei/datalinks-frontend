@@ -94,6 +94,7 @@
   "Password reset request.": "Solicitud de restablecimiento de contraseña.",
   "Password change": "Cambio de contraseña",
   "Are you sure you want to delete this? This action can't be undone.": "¿Estás seguro de que quieres borrar esto? Esta acción no se puede deshacer.",
+  "You don't have permission to see this page.": "No tienes permiso para ver esta página.",
   "This page doesn't have any content yet.": "Esta página aún no tiene contenido.",
   "Password must be 8 character minimum": "La contraseña debe tener un mínimo de 8 caracteres",
   "Add categories": "Añadir categorías",
